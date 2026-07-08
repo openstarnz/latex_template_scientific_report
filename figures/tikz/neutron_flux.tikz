@@ -1,0 +1,101 @@
+\begin{tikzpicture}
+
+  %% ===== PRIMARY axis: FW flux, bottom x ======================
+  \begin{axis}[ylabel near ticks,
+    name             = mainplot,
+    height            = 5.5cm,
+    width          = 5.5cm,
+    scale only axis,
+    %axis equal image,
+    %% --- bottom x-axis (FW arc-length) ---
+    xlabel           = {Vessel first wall poloidal arc-length [m]},
+    xlabel style     = {color=blue!70!black,text width=5cm,
+        align=center},
+    xticklabel style = {color=blue!70!black},
+    xtick style      = {color=blue!70!black},
+    xmin = 0, xmax = 29,
+    %% --- shared y-axis ---
+    ylabel           = {Neutron flux [$\text{n}.\text{cm}^{-2}.\text{s}^{-1}$]},
+    ylabel style     = {},
+    yticklabel style = {},
+    ymin = 1e12, ymax = 1.3e13,
+    scaled y ticks   = false,
+    yticklabel       = {$\pgfmathprintnumber[sci,sci zerofill,precision=1]{\tick}$},
+    %% --- grid & layout ---
+    grid             = major,
+    grid style       = {line width=0.3pt, draw=gray!25},
+    major grid style = {line width=0.6pt, draw=gray!45},
+    minor tick num   = 4,
+    tick align       = inside,
+    %% --- legend ---
+    %legend style     = {at={(0.98,0.05)}, anchor=south east,
+    %                     font=\small, draw=gray!60,
+    %                     fill=white, fill opacity=0.85, text opacity=1,
+    %                     row sep=2pt},
+    % %legend cell align = left,
+    %% --- title ---
+    title            = {},
+    title style      = {},
+  ]
+
+    \addplot[
+      color        = blue!70!black,
+      thick,
+    %   mark         = *,
+    %   mark size    = 2pt,
+    %   mark options = {fill=blue!50, draw=blue!70!black},
+    ]
+    table[
+      col sep      = comma,
+      comment chars= \#,
+      x index      = 0,
+      y index      = 1,
+    ]{fw_flux_arc.csv};
+   % \addlegendentry{FW flux}
+
+  \end{axis}
+
+  %% ===== SECONDARY axis: CM flux, top x only ==================
+  \begin{axis}[ylabel near ticks,scale only axis,
+    at               = (mainplot.south west),
+    anchor           = south west,
+    height            = 5.5cm,
+    width          = 5.5cm,
+    %% --- top x-axis only (y handled by primary) ---
+    axis x line      = top,
+    axis y line      = none,
+    xlabel           = {Levitated magnet first wall poloidal  arc-length [m]},
+    xlabel style     = {color=red!70!black,text width=5cm,
+        align=center},
+    xticklabel style = {color=red!70!black},
+    xtick style      = {color=red!70!black},
+    xmin = 0, xmax = 4.5,
+    %% --- match y range exactly ---
+    ymin = 1e12, ymax = 1.3e13,
+    %% --- legend ---
+    %legend style     = {at={(0.98,0.14)}, anchor=south east,
+                        % font=\small, draw=gray!60,
+                        % fill=white, fill opacity=0.85, text opacity=1,
+                        % row sep=2pt},
+    %legend cell align = left,
+  ]
+
+    \addplot[
+      color        = red!70!black,
+      thick,
+    %  dashed,
+    %   mark         = square*,
+    %   mark size    = 2pt,
+    %   mark options = {fill=red!40, draw=red!70!black},
+    ]
+    table[
+      col sep      = comma,
+      comment chars= \#,
+      x index      = 0,
+      y index      = 1,
+    ]{cm_flux_arc.csv};
+   % \addlegendentry{CM flux (top $x$)}
+
+  \end{axis}
+
+\end{tikzpicture}

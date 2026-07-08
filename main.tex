@@ -1,0 +1,339 @@
+% \documentclass [12pt] {article}
+\documentclass[fleqn,11pt,twoside]{SelfArx} % Document font size and equations flushed left
+\setlength{\headheight}{28.45274pt} % Fix fancyhdr warning
+\usepackage{float}
+\usepackage[english]{babel} % Specify a different language here - english by default
+\usepackage{silence}
+\WarningFilter{babel}{Command \showhyphens}
+\usepackage{lipsum} % Required to insert dummy text. To be removed otherwise
+
+%----------------------------------------------------------------------------------------
+%	COLUMNS
+%----------------------------------------------------------------------------------------
+
+\setlength{\columnsep}{0.55cm} % Distance between the two columns of text
+\setlength{\fboxrule}{0.75pt} % Width of the border around the abstract
+
+%----------------------------------------------------------------------------------------
+%	COLORS
+%----------------------------------------------------------------------------------------
+
+\definecolor{color1}{RGB}{255, 123, 0} % Color of the article title and sections
+\definecolor{color2}{RGB}{250, 180, 0}% Color of the boxes behind the abstract and headings
+\definecolor{osorange}{RGB}{250, 180, 0}
+\definecolor{osorangedark}{RGB}{255, 123, 0}
+
+\definecolor{burlywood229196148}{RGB}{229,196,148}
+\definecolor{darkgray141160203}{RGB}{141,160,203}
+\definecolor{darkgray153}{RGB}{153,153,153}
+\definecolor{darkgray176}{RGB}{176,176,176}
+%\definecolor{darkgray179}{RGB}{179,179,179}
+\definecolor{gold25521747}{RGB}{255,217,47}
+\definecolor{darkgray179}{RGB}{255,217,47}
+\definecolor{mediumaquamarine102194165}{RGB}{102,194,165}
+\definecolor{orchid231138195}{RGB}{231,138,195}
+\definecolor{salmon25214198}{RGB}{252,141,98}
+
+%----------------------------------------------------------------------------------------
+%	HYPERLINKS
+%----------------------------------------------------------------------------------------
+
+\usepackage{hyperref} % Required for hyperlinks
+
+\hypersetup{
+	hidelinks,
+	colorlinks,
+	breaklinks=true,
+	urlcolor=color2,
+	citecolor=color1,
+	linkcolor=color1,
+	bookmarksopen=false,
+	pdftitle={Title},
+	pdfauthor={Author},
+}
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE INFORMATION
+%----------------------------------------------------------------------------------------
+
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT
+%----------------------------------------------------------------------------------------
+
+
+% \usepackage [inner=2cm, top=2.5cm, bottom=2.5cm, outer=2cm, marginparwidth=3cm] {geometry}  %% see geometry.pdf on how to lay out the page. There's lots.
+% \geometry{a4paper} %% or letter or a5paper or ... etc
+\usepackage{xspace}
+\usepackage{hyperref}
+\usepackage{float, graphicx, caption, amssymb}
+\usepackage{amsmath}
+\usepackage{xcolor}              %% enable use of colours
+\usepackage[table,dvipsnames]{xcolor}  %% enables creation of custom colours
+\usepackage{booktabs}
+  %% enables creation of custom colours
+\usepackage{soul}
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\blue}[1]{{\color{blue}#1}}
+
+\usepackage{tabulary}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+% \usepackage[scaled]{helvet}
+% \renewcommand*\familydefault{\sfdefault} %% Only if the base font of the document is to be sans serif
+
+%% Line numbers may be useful during collaboration and review
+% \usepackage[left]{lineno}
+% \renewcommand{\linenumberfont}{\normalfont\tiny\color{gray}}
+
+\usepackage[ddmmyyyy,hhmmss]{datetime}
+
+\definecolor{tealgreen}{RGB}{0, 102, 102}
+\definecolor{midnightgreen}{RGB}{0, 64, 77}
+
+% \usepackage{titlesec}
+% \titleformat{\section}
+% {\color{midnightgreen}\normalfont\Large\bfseries}
+% {\color{midnightgreen}\thesection}{1em}{}
+
+% \titleformat{\subsection}
+% {\color{tealgreen}\normalfont\normalsize\bfseries}
+% {\color{tealgreen}\thesubsection}{1em}{}
+\newcommand{\legendsquare}[1]{%
+  \textcolor{#1}{\rule{1.5ex}{1.5ex}}}%
+\usepackage {vhistory}
+
+%\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em plus 0.1em minus 0.2em}
+
+\pagestyle{fancy}
+
+\fancyhead{}
+\fancyfoot{}
+\usepackage{todonotes}
+  \fancyhead[LO, RE]{\parbox{0.8\textwidth}{\small{CONFIDENTIAL — This document contains proprietary information and is intended solely
+for the use of the named recipient(s). Unauthorised review, use, disclosure, or
+distribution is prohibited.}}}
+  \fancyhead[RO,LE]{\includegraphics[height=1cm,valign=c]{images/Logo_horizontal.png}}
+  \fancyfoot[C]{\textbf{OpenStar Technologies Proprietary Information}} % Add the custom header
+\fancyfoot[RO,LE]{\thepage}
+
+% \fancyfoot[C]{\parbox{0.8\textwidth}{\small{CONFIDENTIAL — This document contains proprietary information and is intended solely
+% for the use of the named recipient(s). Unauthorised review, use, disclosure, or
+% distribution is prohibited.}}}
+%\fancyfoot[L]{\today}
+%\fancyfoot[RE, LO]{Created: \today\ at \currenttime}
+
+\fancypagestyle{plain}{
+  \fancyhf{} % Clear fancyhdr's plain page settings
+  \fancyhead[LO, RE]{\parbox{0.8\textwidth}{\small{CONFIDENTIAL — This document contains proprietary information and is intended solely
+for the use of the named recipient(s). Unauthorised review, use, disclosure, or
+distribution is prohibited.}}}
+  \fancyfoot[C]{\textbf{OpenStar Technologies Proprietary Information}} % Add the custom header
+  \fancyhead[RO,LE]{\includegraphics[height=1cm,valign=c]{images/Logo_horizontal.png}}
+\fancyfoot[RO,LE]{\thepage/\pageref{LastPage}}
+\fancyfoot[LO,RE]{May 2026}
+  %\renewcommand{\headrulewidth}{0.4pt} % Add the rule
+}
+
+\usepackage{blindtext}
+\usepackage[export]{adjustbox}
+\newcounter {note}
+\stepcounter{note}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{enumitem}
+\setlist{nosep}
+\usepackage{tikz}
+\pgfplotsset{table/search path={figures/tikz/}}
+\usetikzlibrary{er,positioning,bayesnet}
+\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{external}
+\tikzexternalize[prefix=TikzFigures/] % need to add shell-escape
+\tikzexternaldisable
+%\newcommand{\inputtikz}[1]{\tikzexternalenable\tikzsetnextfilename{#1}\input{figures/tikz/#1.tikz}\tikzexternaldisable}
+%\newcommand{\inputtikz}[1]{\tikzsetnextfilename{#1}\input{figure/#1.tex}}
+%\newcommand{\inputtikz}[1]{\includegraphics{TikzFigures/#1.pdf}}
+%\newcommand{\inputtikz}[1]{\includegraphics{#1.pdf}}
+\newcommand{\inputtikz}[1]{\tikzsetnextfilename{#1}\input{figures/tikz/#1.tikz}}
+\makeatletter
+\if@todonotes@disabled
+\newcommand{\hltodo}[2]{#1}
+\else
+\newcommand{\hltodo}[2]{\texthl{#1}\todo{#2}}
+\fi
+\makeatother
+
+\renewcommand{\abstractname}{Executive Summary}
+
+
+
+\newcommand{\sref}[1]{sec.~\ref{#1}}
+
+\newcommand{\tref}[1]{tab.~\ref{#1}}
+\newcommand{\fref}[1]{fig.~\ref{#1}}
+
+
+\newcommand{\darc}{DARC}
+
+\newcommand{\degC}{^\circ {\rm C}}
+
+\newcommand{\tempcite}{\red{[cite]}}
+
+% Magnet variables
+\newcommand{\Rmaj}{R_{\rm M}}
+\newcommand{\Rmin}{R_{\rm m}}
+\newcommand{\Rwall}{R_{\rm fw}}
+\newcommand{\Rpeak}{R_{\rm 0}}
+\newcommand{\Icore}{I_{\rm tot}}
+\newcommand{\Rcoil}{R_{\rm m2}}
+
+% Plasma Variables
+\newcommand{\GCR}{\mathfrak{R}_{\rm GC}}
+\newcommand{\BCR}{\mathfrak{R}_{\rm BC}}
+\newcommand{\Psifirst}{\Psi_{\rm fcfs}}
+\newcommand{\Psilast}{\Psi_{\rm lcfs}}
+\newcommand{\Tpsi}{T(\psi)}
+\newcommand{\Ppsi}{p(\psi)}
+\newcommand{\npsi}{n_e(\psi)}
+\newcommand{\larmor}{r_{\rm L}}
+\newcommand{\nedge}{n_{\rm e,w}}
+\newcommand{\cyclofreq}{\Omega_{\rm i}}
+\newcommand{\rhostar}{\rho_*}
+\newcommand{\Psipeak}{\Psi_{0}}
+\newcommand{\Psipeaknorm}{\psi_0}
+\newcommand{\Tpeak}{T_0}
+\newcommand{\betapeak}{\beta_0}
+\newcommand{\Bpeak}{B_0}
+\newcommand{\cyclofreqpeak}{\Omega_{i,0}}
+\newcommand{\rhostarpeak}{\rho_{*,0}}
+\newcommand{\Uplasma}{U_{\rm p}}
+\newcommand{\UGCR}{U_{\rm gcr}}
+\newcommand{\UBCR}{U_{\rm bcr}}
+\newcommand{\sigvee}{\langle\sigma v\rangle}
+
+% Scaling variables
+\newcommand{\tauglobal}{\tau_{\rm e}}
+\newcommand{\tripleproduct}{n_0T_0\tau_{\rm e}}
+\newcommand{\Qscience}{Q_{\rm sci}}
+\newcommand{\tauGCR}{\tau_{\rm e,gcr}}
+\newcommand{\tauBCR}{\tau_{\rm e, bcr}}
+\newcommand{\tauclasic}{\tau_{\rm e}^{\rm classic}}
+\newcommand{\kalpha}{k_{\rm \alpha}}
+\newcommand{\kbohm}{k_{\rm Bohm}}
+\newcommand{\deviceindex}{\xi_{\alpha}}
+\newcommand{\geotau}{\lambda_{\tau, \alpha}}
+\newcommand{\geotaubohm}{\lambda_{\rm\tau, Bohm}}
+\newcommand{\geof}{\lambda_{\rm f}}
+\newcommand{\geok}{\lambda_{\rm \kappa}}
+\newcommand{\geob}{\lambda_{\rm B}}
+
+% Powers
+\newcommand{\powerfusion}{P_{\rm fus}}
+\newcommand{\poweraux}{P_{\rm aux}}
+\newcommand{\powerrad}{P_{\rm rad}}
+\newcommand{\powerbrem}{P_{\rm brem}}
+\newcommand{\powercon}{P_{\rm \kappa}}
+\newcommand{\powernet}{P_{\rm net}}
+\newcommand{\powerthermal}{P_{\rm th}}
+\newcommand{\powerout}{P_{\rm \kappa, out}}
+\newcommand{\powerin}{P_{\rm \kappa, in}}
+\newcommand{\powerGCR}{P_{\rm in, gcr}}
+\newcommand{\powern}{P_{\rm n}}
+\newcommand{\powerncryo}{P_{\rm n, cryo}}
+\newcommand{\powerconcryo}{P_{\rm \kappa, cryo}}
+\newcommand{\powerres}{P_{\rm \Omega}}
+
+% Fractions
+\newcommand{\fracsh}{f_{\rm sh}}
+\newcommand{\fracreservoir}{f_{\rm r}}
+\newcommand{\fracalpha}{f_{\alpha}}
+\newcommand{\fracgcr}{f_{\rm gcr}}
+\newcommand{\fracbcr}{f_{\rm bcr}}
+\newcommand{\fracblanket}{f_{\rm b}}
+\newcommand{\fracduty}{f_{\rm d}}
+\newcommand{\fracsolid}{f_{\rm solid}}
+
+\newcommand{\Tamanui}{{Tama Nui}\xspace}
+\newcommand{\Maui}{{M\=aui\xspace}}
+\newcommand{\Tahi}{{Tahi}\xspace}
+\newcommand{\Junior}{{Junior}\xspace}
+% Efficiencies
+\newcommand{\efftherm}{\eta_{\rm th}}
+\newcommand{\effaux}{\eta_{\rm aux}}
+\newcommand{\effcryo}{\eta_{\rm cryo}}
+
+% Power Multipliers
+\newcommand{\multns}{\zeta_{\rm ns}}
+\newcommand{\multb}{\zeta_{\rm b}}
+
+% Times
+\newcommand{\tlev}{t_{\rm lev}}
+\newcommand{\tlevcryo}{t_{\rm lev}^{\rm cryo}}
+\newcommand{\tlevshield}{t_{\rm lev}^{\rm shield}}
+\newcommand{\tdock}{t_{\rm dock}}
+
+% Materials
+\newcommand{\BC}{{\rm B}_4{\rm C}}
+\newcommand{\blanket}{{\rm Li_2 O}}
+\newcommand{\rapfus}{656}
+\newcommand{\raTpeak}{10.9}
+\newcommand{\raEdgeDens}{3.91\times10^{18}}
+\newcommand{\raBetaEng}{4.37}
+
+\newcommand{\raRmtwo}{5.3}
+\newcommand{\raBhts}{23.0}
+
+% Reactor B
+\newcommand{\rbpfus}{231}
+\newcommand{\rbBetaEng}{4.84}
+
+\newcommand{\rbRmtwo}{4.7}
+\newcommand{\rbBhts}{21.8}
+
+\newcommand{\unflux}{~\text{n}.\text{cm}^{-2}.\text{s}^{-1}}
+\newcommand{\uflux}{~\text{cm}^{-2}.\text{s}^{-1}}
+\pgfplotsset{
+    table/search path={figures/tikz},
+}
+\Abstract{\lipsum[1]}
+
+\date{\today}
+
+%\maketitle
+\JournalInfo{\date} % Journal information
+\Archive{ } % Additional notes (e.g. copyright, DOI, review/research article)
+
+\PaperTitle{Title here} % Article title
+
+\Authors{The OpenStar team\textsuperscript{*}} % Authors
+% \affiliation{\textsuperscript{1}\textit{Department of Biology, University of Examples, London, United Kingdom}} % Author affiliation
+% \affiliation{\textsuperscript{2}\textit{Department of Chemistry, University of Examples, London, United Kingdom}} % Author affiliation
+\affiliation{*\textbf{Corresponding author}: first.last@openstar.tech} % Corresponding author
+
+\Keywords{Keywords here} % Keywords - if you don't want any simply remove all the text between the curly brackets
+\newcommand{\keywordname}{Keywords} % Defines the keywords heading name
+
+
+\begin{document}
+\maketitle % Output the title and abstract box
+
+\tableofcontents % Output the contents section
+
+%\thispagestyle{empty} % Removes page numbering from the first page
+\newpage
+\section{My section}
+
+%================================================%%======================
+
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{0}}
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+
+
+
+\end{document}
